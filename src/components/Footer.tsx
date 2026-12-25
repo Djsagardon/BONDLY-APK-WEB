@@ -1,5 +1,5 @@
 import { Moon, Sun } from 'lucide-react';
-import { SITE_CONFIG } from '@/src/config/siteConfig';
+import { BRAND_ASSETS, SITE_CONFIG } from '@/src/config/siteConfig';
 
 interface FooterProps {
   theme: 'dark' | 'light';
@@ -15,7 +15,7 @@ export function Footer({ theme, onToggleTheme, onDownloadClick }: FooterProps) {
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
               <img
-                src="/favicon.png"
+                src={BRAND_ASSETS.favicon}
                 alt="Mini Match"
                 className="h-8 w-8 rounded-lg border border-[#E5DCEB] dark:border-[#2C2842] object-cover"
               />

@@ -1,6 +1,6 @@
 import { Bell, Compass, Heart, MessageCircle, Phone, Search, ShieldCheck, User, Video } from 'lucide-react';
 import { useState } from 'react';
-import { GENERATED_IMAGES } from '@/src/config/siteConfig';
+import { BRAND_ASSETS, GENERATED_IMAGES } from '@/src/config/siteConfig';
 
 type PreviewTab = 'discover' | 'memberId' | 'chat' | 'calls';
 
@@ -58,7 +58,7 @@ export function AppPreviewMockup() {
           <div className="flex items-center justify-between border-b border-[#26233B] px-4 py-2.5">
             <div className="flex items-center gap-2">
               <img
-                src="/mini-match-symbol.png"
+                src={BRAND_ASSETS.symbol}
                 alt=""
                 aria-hidden="true"
                 className="h-5 w-5 object-contain"

@@ -1,6 +1,6 @@
 import { ArrowDownToLine, Moon, Sun } from 'lucide-react';
 import { AppPreviewMockup } from '@/src/components/AppPreviewMockup';
-import { GENERATED_IMAGES, SITE_CONFIG } from '@/src/config/siteConfig';
+import { BRAND_ASSETS, GENERATED_IMAGES, SITE_CONFIG } from '@/src/config/siteConfig';
 
 interface HeroSectionProps {
   theme: 'dark' | 'light';
@@ -33,7 +33,7 @@ export function HeroSection({ theme, onToggleTheme, onDownloadClick }: HeroSecti
             <div className="mb-7 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <img
-                  src="/favicon.png"
+                  src={BRAND_ASSETS.favicon}
                   alt="Mini Match app icon"
                   className="h-12 w-12 rounded-xl border border-[#E5DCEB] dark:border-[#2C2842] object-cover shadow-sm"
                 />
@@ -68,12 +68,12 @@ export function HeroSection({ theme, onToggleTheme, onDownloadClick }: HeroSecti
 
             <div className="mb-5">
               <img
-                src="/mini-match-logo-dark.png"
+                src={BRAND_ASSETS.logoDark}
                 alt="Mini Match"
                 className="hidden h-20 w-auto object-contain object-left dark:block sm:h-24"
               />
               <img
-                src="/mini-match-logo-light.png"
+                src={BRAND_ASSETS.logoLight}
                 alt="Mini Match"
                 className="block h-20 w-auto object-contain object-left dark:hidden sm:h-24"
               />
