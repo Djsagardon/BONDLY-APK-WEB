@@ -4,8 +4,8 @@ import { GENERATED_IMAGES } from '@/src/config/siteConfig';
 const PRINCIPLES = [
   {
     number: '01',
-    title: 'Why Bondly was created',
-    body: 'Casual apps often push phone numbers, social handles, and spam into conversations before trust exists. Bondly keeps private personal details out of public profiles and gradually unlocks higher-trust ways to connect.',
+    title: 'Why Mini Match was created',
+    body: 'Casual apps often push phone numbers, social handles, and spam into conversations before trust exists. Mini Match keeps private personal details out of public profiles and gradually unlocks higher-trust ways to connect.',
   },
   {
     number: '02',
@@ -49,13 +49,13 @@ export function AboutSection() {
 
           <div className="flex flex-col justify-center lg:col-span-7">
             <p className="text-xs font-semibold text-[#D91B5C] dark:text-[#FF2D75]">
-              About Bondly
+              About Mini Match
             </p>
             <h2 className="mt-2 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#171324] dark:text-white">
               A structured approach to meeting people safely.
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#4A435C] dark:text-[#D4D1E0]">
-              Bondly is designed for adults who value authenticity, privacy, and respect. Every member completes their profile and agrees to community guidelines before entering discovery.
+              Mini Match is designed for adults who value authenticity, privacy, and respect. Every member completes their profile and agrees to community guidelines before entering discovery.
             </p>
 
             <div className="mt-8 divide-y divide-[#E5DCEB] dark:divide-[#252138] border-y border-[#E5DCEB] dark:border-[#252138]">

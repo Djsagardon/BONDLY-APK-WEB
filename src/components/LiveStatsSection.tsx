@@ -81,7 +81,7 @@ export function LiveStatsSection() {
     {
       label: 'Registered Members',
       value: stats.totalMembers,
-      note: 'Total members who have joined Bondly.',
+      note: 'Total members who have joined Mini Match.',
     },
     {
       label: 'Active Members',

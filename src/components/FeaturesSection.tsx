@@ -34,7 +34,7 @@ const APP_FEATURES = [
     index: '05',
     title: 'Voice & Video Calling',
     summary:
-      'Place voice and video calls directly inside Bondly with call history, call details, and incoming alerts. Calls are never recorded and unlock gradually as trust grows.',
+      'Place voice and video calls directly inside Mini Match with call history, call details, and incoming alerts. Calls are never recorded and unlock gradually as trust grows.',
     span: 'lg:col-span-6',
   },
   {
@@ -56,13 +56,13 @@ const TRUST_LEVELS = [
   {
     level: 'Level 2',
     name: 'Member',
-    criteria: '7+ days on Bondly · 5 active days · 5 photos',
+    criteria: '7+ days on Mini Match · 5 active days · 5 photos',
     unlocks: 'Voice calling and relaxed contact-sharing limits',
   },
   {
     level: 'Level 3',
     name: 'Trusted',
-    criteria: '30+ days on Bondly · 15 active days',
+    criteria: '30+ days on Mini Match · 15 active days',
     unlocks: 'Video calling',
   },
 ];
@@ -115,7 +115,7 @@ export function FeaturesSection() {
               Trust progression for calling
             </h3>
             <p className="mt-2 text-sm text-[#4A435C] dark:text-[#D4D1E0]">
-              To help prevent impersonation and unwanted calls, Bondly unlocks voice and video calling as you remain active over time.
+              To help prevent impersonation and unwanted calls, Mini Match unlocks voice and video calling as you remain active over time.
             </p>
             <div className="mt-6 overflow-x-auto">
               <table className="w-full min-w-[520px] border-collapse text-left text-sm">

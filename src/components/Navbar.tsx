@@ -1,5 +1,6 @@
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useState } from 'react';
+import { SITE_CONFIG } from '@/src/config/siteConfig';
 
 interface NavbarProps {
   theme: 'dark' | 'light';
@@ -10,7 +11,7 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Features', href: '#features' },
-  { label: 'Why Bondly', href: '#why-bondly' },
+  { label: 'Why Mini Match', href: '#why-mini-match' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -26,7 +27,7 @@ export function Navbar({ theme, onToggleTheme, onDownloadClick }: NavbarProps) {
           href="#top"
           className="font-display text-xl font-bold tracking-tight text-[#171324] dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF2D75]"
         >
-          Bondly
+          Mini Match
         </a>
 
         {/* Zone 2: 5 concise single-line smooth-scroll links */}
@@ -47,13 +48,17 @@ export function Navbar({ theme, onToggleTheme, onDownloadClick }: NavbarProps) {
 
         {/* Zone 3: 1 primary action on desktop, compact menu button on mobile */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onDownloadClick}
+          <a
+            href={SITE_CONFIG.apkDownloadPath}
+            download={SITE_CONFIG.apkDownloadFilename}
+            onClick={(e) => {
+              e.preventDefault();
+              onDownloadClick();
+            }}
             className="hidden md:inline-flex items-center justify-center rounded-lg bg-[#D91B5C] dark:bg-[#FF2D75] px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#B8144C] dark:hover:bg-[#E02064] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2D75]"
           >
-            Download App
-          </button>
+            Install Mini Match
+          </a>
 
           <button
             type="button"
@@ -113,16 +118,18 @@ export function Navbar({ theme, onToggleTheme, onDownloadClick }: NavbarProps) {
                   </>
                 )}
               </button>
-              <button
-                type="button"
-                onClick={() => {
+              <a
+                href={SITE_CONFIG.apkDownloadPath}
+                download={SITE_CONFIG.apkDownloadFilename}
+                onClick={(e) => {
+                  e.preventDefault();
                   setMobileOpen(false);
                   onDownloadClick();
                 }}
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg bg-[#D91B5C] dark:bg-[#FF2D75] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#B8144C] dark:hover:bg-[#E02064]"
               >
-                Download Bondly
-              </button>
+                Install Mini Match
+              </a>
             </div>
           </nav>
         </div>

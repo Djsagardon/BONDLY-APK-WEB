@@ -15,19 +15,29 @@ import { Navbar } from '@/src/components/Navbar';
 import { WhyChooseSection } from '@/src/components/WhyChooseSection';
 import { SITE_CONFIG } from '@/src/config/siteConfig';
 
-const THEME_STORAGE_KEY = 'bondly-theme';
+const THEME_STORAGE_KEY = 'mini-match-theme';
 
-interface DirectDownloadState {
-  directUrl: string | null;
-  appVersion: string;
+interface ApkMetaState {
+  available: boolean;
   fileSizeBytes: number | null;
-  updatedAt: string | null;
+  lastModified: string | null;
 }
 
-function formatFileSize(bytes: number | null): string {
-  if (!bytes || bytes <= 0) return 'Coming soon';
-  const mb = bytes / (1024 * 1024);
-  return `${mb.toFixed(1)} MB`;
+function formatFileSize(bytes: number | null, fallback: string): string {
+  if (bytes && bytes > 0) {
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+  return fallback || 'Pending upload';
+}
+
+function formatUpdatedDate(isoOrHttpDate: string | null, fallback: string): string {
+  if (isoOrHttpDate) {
+    const parsed = new Date(isoOrHttpDate);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toLocaleDateString('en-US', { dateStyle: 'medium' });
+    }
+  }
+  return fallback || 'Pending upload';
 }
 
 export default function App() {
@@ -37,11 +47,10 @@ export default function App() {
     return saved === 'light' ? 'light' : 'dark';
   });
 
-  const [downloadState, setDownloadState] = useState<DirectDownloadState>({
-    directUrl: null,
-    appVersion: `v${SITE_CONFIG.appVersion}`,
+  const [apkMeta, setApkMeta] = useState<ApkMetaState>({
+    available: false,
     fileSizeBytes: null,
-    updatedAt: null,
+    lastModified: null,
   });
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -63,51 +72,68 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    async function checkLatestBuild() {
+    async function probeLocalApk() {
       try {
-        const res = await fetch(SITE_CONFIG.latestReleaseApiUrl, {
-          headers: { Accept: 'application/json' },
-        });
-        if (!active || !res.ok) return;
-
-        const data = await res.json();
-        const assets = Array.isArray(data?.assets) ? data.assets : [];
-        const prodAsset =
-          assets.find(
-            (a: { name?: string }) =>
-              typeof a?.name === 'string' &&
-              a.name.toLowerCase().endsWith('.apk') &&
-              !a.name.toLowerCase().includes('debug')
-          ) || null;
-
-        if (!prodAsset?.browser_download_url) return;
-
-        setDownloadState({
-          directUrl: prodAsset.browser_download_url,
-          appVersion:
-            typeof data?.tag_name === 'string' && data.tag_name.trim()
-              ? data.tag_name.trim()
-              : `v${SITE_CONFIG.appVersion}`,
-          fileSizeBytes: typeof prodAsset.size === 'number' ? prodAsset.size : null,
-          updatedAt: typeof data?.published_at === 'string' ? data.published_at : null,
+        const res = await fetch(SITE_CONFIG.apkDownloadPath, { method: 'HEAD' });
+        if (!active) return;
+        const contentType = (res.headers.get('content-type') || '').toLowerCase();
+        // Guard against SPA/404 HTML fallbacks pretending to be 200 OK
+        const isBinaryApk = res.ok && !contentType.includes('text/html');
+        if (!isBinaryApk) {
+          setApkMeta({ available: false, fileSizeBytes: null, lastModified: null });
+          return;
+        }
+        const rawLength = res.headers.get('content-length');
+        const parsedLength = rawLength ? Number.parseInt(rawLength, 10) : null;
+        setApkMeta({
+          available: true,
+          fileSizeBytes:
+            parsedLength !== null && Number.isFinite(parsedLength) && parsedLength > 0
+              ? parsedLength
+              : null,
+          lastModified: res.headers.get('last-modified'),
         });
       } catch {
-        // Keep coming-soon fallback cleanly when no direct build is published yet
+        if (active) {
+          setApkMeta({ available: false, fileSizeBytes: null, lastModified: null });
+        }
       }
     }
 
-    checkLatestBuild();
+    probeLocalApk();
     return () => {
       active = false;
     };
   }, []);
 
-  const handleDownloadClick = useCallback(() => {
-    if (downloadState.directUrl) {
+  const handleDownloadClick = useCallback(async () => {
+    let canDownload = apkMeta.available;
+    if (!canDownload) {
+      try {
+        const res = await fetch(SITE_CONFIG.apkDownloadPath, { method: 'HEAD' });
+        const contentType = (res.headers.get('content-type') || '').toLowerCase();
+        canDownload = res.ok && !contentType.includes('text/html');
+        if (canDownload) {
+          const rawLength = res.headers.get('content-length');
+          const parsedLength = rawLength ? Number.parseInt(rawLength, 10) : null;
+          setApkMeta({
+            available: true,
+            fileSizeBytes:
+              parsedLength !== null && Number.isFinite(parsedLength) && parsedLength > 0
+                ? parsedLength
+                : null,
+            lastModified: res.headers.get('last-modified'),
+          });
+        }
+      } catch {
+        canDownload = false;
+      }
+    }
+
+    if (canDownload) {
       const link = document.createElement('a');
-      link.href = downloadState.directUrl;
-      link.setAttribute('download', '');
-      link.rel = 'noopener noreferrer';
+      link.href = SITE_CONFIG.apkDownloadPath;
+      link.setAttribute('download', SITE_CONFIG.apkDownloadFilename);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -115,17 +141,14 @@ export default function App() {
       setModalOpen(true);
       return;
     }
+
     setDownloadStarted(false);
     setModalOpen(true);
-  }, [downloadState.directUrl]);
+  }, [apkMeta.available]);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
-
-  const updatedDateLabel = downloadState.updatedAt
-    ? new Date(downloadState.updatedAt).toLocaleDateString('en-US', { dateStyle: 'medium' })
-    : null;
 
   return (
     <div className="min-h-screen bg-[#FAF7FB] text-[#171324] dark:bg-[#0C0B13] dark:text-white transition-colors duration-200">
@@ -145,10 +168,11 @@ export default function App() {
         <WhyChooseSection />
         <LiveStatsSection />
         <DownloadSection
-          hasDirectFile={Boolean(downloadState.directUrl)}
-          appVersion={downloadState.appVersion}
-          fileSizeLabel={formatFileSize(downloadState.fileSizeBytes)}
-          updatedDateLabel={updatedDateLabel}
+          apkAvailable={apkMeta.available}
+          appVersion={`v${SITE_CONFIG.appVersion}`}
+          releaseInfo={SITE_CONFIG.releaseInfo}
+          fileSizeLabel={formatFileSize(apkMeta.fileSizeBytes, SITE_CONFIG.apkFileSize)}
+          updatedDateLabel={formatUpdatedDate(apkMeta.lastModified, SITE_CONFIG.lastUpdated)}
           onDownloadClick={handleDownloadClick}
         />
         <FaqSection />

@@ -15,12 +15,12 @@ export function Footer({ theme, onToggleTheme, onDownloadClick }: FooterProps) {
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
               <img
-                src="/bondly-logo.png"
-                alt="Bondly"
+                src="/favicon.png"
+                alt="Mini Match"
                 className="h-8 w-8 rounded-lg border border-[#E5DCEB] dark:border-[#2C2842] object-cover"
               />
               <span className="font-display text-lg font-bold tracking-tight text-[#171324] dark:text-white">
-                Bondly
+                Mini Match
               </span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-[#6C6480] dark:text-[#9893AE]">
@@ -40,19 +40,23 @@ export function Footer({ theme, onToggleTheme, onDownloadClick }: FooterProps) {
               <a href="#features" className="block text-[#6C6480] dark:text-[#9893AE] hover:text-[#171324] dark:hover:text-white">
                 Features
               </a>
-              <a href="#why-bondly" className="block text-[#6C6480] dark:text-[#9893AE] hover:text-[#171324] dark:hover:text-white">
-                Why Bondly
+              <a href="#why-mini-match" className="block text-[#6C6480] dark:text-[#9893AE] hover:text-[#171324] dark:hover:text-white">
+                Why Mini Match
               </a>
               <a href="#statistics" className="block text-[#6C6480] dark:text-[#9893AE] hover:text-[#171324] dark:hover:text-white">
                 Community
               </a>
-              <button
-                type="button"
-                onClick={onDownloadClick}
+              <a
+                href={SITE_CONFIG.apkDownloadPath}
+                download={SITE_CONFIG.apkDownloadFilename}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onDownloadClick();
+                }}
                 className="block text-left text-[#6C6480] dark:text-[#9893AE] hover:text-[#171324] dark:hover:text-white"
               >
-                Get Bondly
-              </button>
+                Install Mini Match
+              </a>
             </div>
 
             <div className="space-y-2.5">
@@ -95,7 +99,7 @@ export function Footer({ theme, onToggleTheme, onDownloadClick }: FooterProps) {
         </div>
 
         <div className="mt-10 flex flex-col justify-between gap-2 border-t border-[#E5DCEB] dark:border-[#1E1B2E] pt-6 text-xs text-[#6C6480] dark:text-[#9893AE] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Bondly. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Mini Match. All rights reserved.</p>
           <p>For Android 7.0 or newer · 18+ only.</p>
         </div>
       </div>

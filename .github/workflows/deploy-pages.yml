@@ -1,4 +1,4 @@
-name: Build and Publish Bondly Website
+name: Build and Publish Mini Match Website
 
 on:
   push:
@@ -43,6 +43,7 @@ jobs:
           test -f dist/index.html
           test -f dist/CNAME
           grep -q "bondly.runs-at.dev" dist/CNAME
+          test -d dist/downloads
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

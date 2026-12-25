@@ -1,6 +1,6 @@
 {
-  "name": "Bondly",
-  "description": "Official website for Bondly, an Android social connection and dating app featuring permanent Member IDs, protected messaging, live selfie checks, and voice and video calling.",
+  "name": "Mini Match",
+  "description": "Official website for Mini Match, an Android social connection and dating app featuring permanent Member IDs, protected messaging, live selfie checks, and voice and video calling.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

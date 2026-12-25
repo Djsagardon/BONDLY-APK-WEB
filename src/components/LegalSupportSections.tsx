@@ -5,19 +5,19 @@ import { SITE_CONFIG } from '@/src/config/siteConfig';
 const FAQ_ITEMS = [
   {
     q: 'How do I unlock Voice and Video Calls?',
-    a: 'Bondly uses trust levels to keep calling safe. Complete your profile with 5 photos and stay active for 5 days (7+ days on Bondly) to reach Level 2 for Voice Calling. Reach 30+ days on Bondly and 15 active days to unlock Level 3 Video Calling.',
+    a: 'Mini Match uses trust levels to keep calling safe. Complete your profile with 5 photos and stay active for 5 days (7+ days on Mini Match) to reach Level 2 for Voice Calling. Reach 30+ days on Mini Match and 15 active days to unlock Level 3 Video Calling.',
   },
   {
     q: 'Why are phone numbers blocked in chat for new members?',
-    a: 'To protect members from spam and unwanted contact, new members cannot share phone numbers or payment links in chat. Conversations stay protected inside Bondly until trust is established.',
+    a: 'To protect members from spam and unwanted contact, new members cannot share phone numbers or payment links in chat. Conversations stay protected inside Mini Match until trust is established.',
   },
   {
     q: 'How do I find someone using a Member ID?',
-    a: 'Every Bondly member has a permanent ID starting with BD (for example BD979241). Open Search by Member ID inside Discover or Settings to look up someone directly.',
+    a: 'Every Mini Match member has a permanent ID starting with BD (for example BD979241). Open Search by Member ID inside Discover or Settings to look up someone directly.',
   },
   {
-    q: 'Is Bondly available on the Google Play Store?',
-    a: 'Not yet. Bondly is currently available as a direct Android download from the Download Bondly button on this official website.',
+    q: 'Is Mini Match available on the Google Play Store?',
+    a: 'Not yet. Mini Match is currently available as a direct Android APK download from the Install Mini Match button on this official website. Android will ask for your confirmation before completing installation.',
   },
   {
     q: 'How do I report or block someone?',
@@ -25,22 +25,22 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How does the live selfie check work?',
-    a: 'With your consent during sign-up, Bondly checks your live selfie temporarily on your phone to help confirm a real person is creating the profile. Your raw selfie image is never uploaded or stored.',
+    a: 'With your consent during sign-up, Mini Match checks your live selfie temporarily on your phone to help confirm a real person is creating the profile. Your raw selfie image is never uploaded or stored.',
   },
 ];
 
 const PRIVACY_SECTIONS = [
   {
     title: '1. Information Collected',
-    body: 'Bondly collects the information you provide to operate your account, including your Google sign-in identity, display name, date of birth/age, gender, preferences, city and state, bio, interests, Member ID, uploaded profile photos (up to 5), match and chat messages, call history details, and notification settings.',
+    body: 'Mini Match collects the information you provide to operate your account, including your Google sign-in identity, display name, date of birth/age, gender, preferences, city and state, bio, interests, Member ID, uploaded profile photos (up to 5), match and chat messages, call history details, and notification settings.',
   },
   {
     title: '2. Live Selfie Check Privacy',
-    body: 'With your explicit consent during registration, Bondly performs a preliminary live selfie check directly on your device. Raw selfie camera images are processed only in temporary memory on your phone and are never uploaded or saved. Only the check status and timestamp are kept with your account.',
+    body: 'With your explicit consent during registration, Mini Match performs a preliminary live selfie check directly on your device. Raw selfie camera images are processed only in temporary memory on your phone and are never uploaded or saved. Only the check status and timestamp are kept with your account.',
   },
   {
     title: '3. Voice & Video Calls and Permissions',
-    body: 'Microphone and camera permissions are requested only when you place, answer, or join a call, or take your live selfie check. Basic call details (participants, call type, time, and duration) are saved for your call history. Bondly does not record voice or video calls.',
+    body: 'Microphone and camera permissions are requested only when you place, answer, or join a call, or take your live selfie check. Basic call details (participants, call type, time, and duration) are saved for your call history. Mini Match does not record voice or video calls.',
   },
   {
     title: '4. Keeping Private Details Private',
@@ -52,14 +52,14 @@ const PRIVACY_SECTIONS = [
   },
   {
     title: '6. Policy Updates',
-    body: 'We may update this Privacy Policy before wide public launch and periodically thereafter. Continued use of Bondly after updates are published means you accept the revised policy.',
+    body: 'We may update this Privacy Policy before wide public launch and periodically thereafter. Continued use of Mini Match after updates are published means you accept the revised policy.',
   },
 ];
 
 const TERMS_SECTIONS = [
   {
     title: '1. Eligibility (18+ Only)',
-    body: 'You must be at least 18 years old and legally able to enter into a binding agreement to create or use a Bondly account.',
+    body: 'You must be at least 18 years old and legally able to enter into a binding agreement to create or use a Mini Match account.',
   },
   {
     title: '2. Respectful Conduct & Safety',
@@ -79,7 +79,7 @@ const TERMS_SECTIONS = [
   },
   {
     title: '6. Updates & Disclaimers',
-    body: 'Bondly is provided on an "as is" basis. Always use care when communicating with or meeting people in person. These Terms may be updated periodically.',
+    body: 'Mini Match is provided on an "as is" basis. Always use care when communicating with or meeting people in person. These Terms may be updated periodically.',
   },
 ];
 
@@ -145,7 +145,7 @@ export function PrivacySection() {
             Privacy Policy
           </p>
           <h2 className="mt-2 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#171324] dark:text-white">
-            How Bondly protects your information
+            How Mini Match protects your information
           </h2>
         </div>
 
@@ -227,7 +227,7 @@ export function ContactSection() {
     const formatted = `Topic: ${topic}\nName: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`;
 
     if (SITE_CONFIG.supportEmail) {
-      const subject = encodeURIComponent(`Bondly Support: ${topic}`);
+      const subject = encodeURIComponent(`Mini Match Support: ${topic}`);
       const body = encodeURIComponent(formatted);
       window.location.href = `mailto:${SITE_CONFIG.supportEmail}?subject=${subject}&body=${body}`;
       return;

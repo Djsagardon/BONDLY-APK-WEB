@@ -23,7 +23,7 @@ export function AppPreviewMockup() {
     <div className="flex flex-col items-center lg:items-end">
       <div
         role="tablist"
-        aria-label="Bondly app preview screens"
+        aria-label="Mini Match app preview screens"
         className="mb-4 flex w-full max-w-[332px] items-center justify-between gap-1 rounded-lg border border-[#E5DCEB] dark:border-[#2C2842] bg-[#F3EDF7] dark:bg-[#141220] p-1"
       >
         {PREVIEW_TABS.map((tab) => {
@@ -56,12 +56,20 @@ export function AppPreviewMockup() {
           </div>
 
           <div className="flex items-center justify-between border-b border-[#26233B] px-4 py-2.5">
-            <span className="font-display text-base font-bold tracking-tight text-white">
-              {activeTab === 'discover' && 'Discover'}
-              {activeTab === 'memberId' && 'Search by Member ID'}
-              {activeTab === 'chat' && 'Matches & Chat'}
-              {activeTab === 'calls' && 'Call Access'}
-            </span>
+            <div className="flex items-center gap-2">
+              <img
+                src="/mini-match-symbol.png"
+                alt=""
+                aria-hidden="true"
+                className="h-5 w-5 object-contain"
+              />
+              <span className="font-display text-base font-bold tracking-tight text-white">
+                {activeTab === 'discover' && 'Discover'}
+                {activeTab === 'memberId' && 'Search by Member ID'}
+                {activeTab === 'chat' && 'Matches & Chat'}
+                {activeTab === 'calls' && 'Call Access'}
+              </span>
+            </div>
             <span className="text-[11px] font-medium text-[#9893AE]">
               Preview
             </span>
@@ -74,7 +82,7 @@ export function AppPreviewMockup() {
                   {!imageFailed ? (
                     <img
                       src={GENERATED_IMAGES.communityMoment}
-                      alt="Sample profile preview inside the Bondly Discover screen"
+                      alt="Sample profile preview inside the Mini Match Discover screen"
                       referrerPolicy="no-referrer"
                       onError={() => setImageFailed(true)}
                       className="h-full w-full object-cover object-center"
@@ -162,7 +170,7 @@ export function AppPreviewMockup() {
                   </div>
                 </div>
                 <p className="text-[11px] leading-relaxed text-[#9893AE]">
-                  Member lookups work inside the Bondly Android app after signing in.
+                  Member lookups work inside the Mini Match Android app after signing in.
                 </p>
               </div>
             )}
@@ -174,7 +182,7 @@ export function AppPreviewMockup() {
                     Messages support sent, delivered, and seen receipts plus photo sharing.
                   </div>
                   <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md bg-[#FF2D75] px-3.5 py-2.5 text-xs leading-relaxed text-white">
-                    Keeping chats inside Bondly protects new members from unwanted contact requests.
+                    Keeping chats inside Mini Match protects new members from unwanted contact requests.
                   </div>
                   <div className="rounded-xl border border-[#2C2842] bg-[#1C1A2C] p-3">
                     <p className="text-[11px] font-semibold text-white">
@@ -224,7 +232,7 @@ export function AppPreviewMockup() {
                     <Phone className="h-4 w-4 text-[#FF2D75]" />
                   </div>
                   <p className="mt-1 text-xs text-[#9893AE]">
-                    Unlocks Voice Calling after 7+ days on Bondly and 5 active days.
+                    Unlocks Voice Calling after 7+ days on Mini Match and 5 active days.
                   </p>
                 </div>
                 <div className="rounded-xl border border-[#2C2842] bg-[#1C1A2C] p-3.5">
@@ -233,7 +241,7 @@ export function AppPreviewMockup() {
                     <Video className="h-4 w-4 text-[#832CE5]" />
                   </div>
                   <p className="mt-1 text-xs text-[#9893AE]">
-                    Unlocks Video Calling after 30+ days on Bondly and 15 active days.
+                    Unlocks Video Calling after 30+ days on Mini Match and 15 active days.
                   </p>
                 </div>
                 <p className="text-[11px] leading-relaxed text-[#9893AE]">

@@ -2,23 +2,25 @@ import { ArrowDownToLine, CheckCircle2, ShieldCheck, X } from 'lucide-react';
 import { SITE_CONFIG } from '@/src/config/siteConfig';
 
 interface DownloadSectionProps {
-  hasDirectFile: boolean;
+  apkAvailable: boolean;
   appVersion: string;
+  releaseInfo: string;
   fileSizeLabel: string;
-  updatedDateLabel: string | null;
+  updatedDateLabel: string;
   onDownloadClick: () => void;
 }
 
 export const SIMPLE_INSTALL_STEPS = [
-  'Tap Download Bondly to save the Android app directly to your phone.',
+  'Tap Install Mini Match to start downloading Mini-Match.apk directly to your Android phone.',
   'Open the downloaded file from your notification shade or Downloads folder.',
-  'If Android asks for permission to install apps from your browser, allow it once and continue.',
-  'Open Bondly, sign in with your Google account, and complete your profile.',
+  'Because this app is installed outside Google Play, Android will ask you to confirm installation permission for your browser or file manager—approve it to continue.',
+  'Tap Install, then open Mini Match and sign in with your Google account.',
 ];
 
 export function DownloadSection({
-  hasDirectFile,
+  apkAvailable,
   appVersion,
+  releaseInfo,
   fileSizeLabel,
   updatedDateLabel,
   onDownloadClick,
@@ -33,58 +35,65 @@ export function DownloadSection({
           <div className="flex flex-col justify-between rounded-2xl border border-[#E5DCEB] dark:border-[#2C2842] bg-white dark:bg-[#141220] p-7 sm:p-10 lg:col-span-7">
             <div>
               <p className="text-xs font-semibold text-[#D91B5C] dark:text-[#FF2D75]">
-                Get Bondly
+                Download &amp; Version Information
               </p>
               <h2 className="mt-2 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#171324] dark:text-white">
-                Download Bondly for Android
+                Install Mini Match on Android
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#4A435C] dark:text-[#D4D1E0]">
-                Get the latest official version of Bondly directly for your Android phone. Bondly is not currently listed on the Google Play Store.
+                Download the latest official Mini Match APK directly from this website. Android always asks for your confirmation when installing apps outside Google Play.
               </p>
 
-              <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-[#E5DCEB] dark:border-[#252138] py-5 sm:grid-cols-3">
+              {/* Version Information Panel */}
+              <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-[#E5DCEB] dark:border-[#252138] py-5 sm:grid-cols-4">
                 <div>
-                  <dt className="text-xs text-[#6C6480] dark:text-[#9893AE]">Version</dt>
+                  <dt className="text-xs text-[#6C6480] dark:text-[#9893AE]">Current Version</dt>
                   <dd className="mt-1 font-mono-code text-sm font-semibold text-[#171324] dark:text-white">
                     {appVersion}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#6C6480] dark:text-[#9893AE]">App Size</dt>
+                  <dt className="text-xs text-[#6C6480] dark:text-[#9893AE]">APK File Size</dt>
                   <dd className="mt-1 font-mono-code text-sm font-semibold text-[#171324] dark:text-white">
                     {fileSizeLabel}
                   </dd>
                 </div>
-                <div className="col-span-2 sm:col-span-1">
-                  <dt className="text-xs text-[#6C6480] dark:text-[#9893AE]">Compatibility</dt>
+                <div>
+                  <dt className="text-xs text-[#6C6480] dark:text-[#9893AE]">Last Updated</dt>
+                  <dd className="mt-1 text-sm font-semibold text-[#171324] dark:text-white">
+                    {updatedDateLabel}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-[#6C6480] dark:text-[#9893AE]">Android</dt>
                   <dd className="mt-1 text-sm font-semibold text-[#171324] dark:text-white">
                     {SITE_CONFIG.minAndroidVersion}
                   </dd>
                 </div>
               </dl>
 
-              {updatedDateLabel ? (
-                <p className="mt-4 text-xs text-[#6C6480] dark:text-[#9893AE]">
-                  Updated {updatedDateLabel}.
-                </p>
-              ) : (
-                <p className="mt-4 text-xs leading-relaxed text-[#6C6480] dark:text-[#9893AE]">
-                  {hasDirectFile
-                    ? 'Ready to download directly to your Android phone.'
-                    : 'The latest Android download file is being prepared and will download directly from this button as soon as it is ready.'}
-                </p>
-              )}
+              <p className="mt-4 text-xs leading-relaxed text-[#6C6480] dark:text-[#9893AE]">
+                <span className="font-semibold text-[#171324] dark:text-[#D4D1E0]">
+                  Latest release:
+                </span>{' '}
+                {releaseInfo}
+                {!apkAvailable && ' — Direct APK upload is pending.'}
+              </p>
             </div>
 
             <div className="mt-8">
-              <button
-                type="button"
-                onClick={onDownloadClick}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bondly-gradient-bg px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2D75]"
+              <a
+                href={SITE_CONFIG.apkDownloadPath}
+                download={SITE_CONFIG.apkDownloadFilename}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onDownloadClick();
+                }}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl mm-gradient-bg px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2D75]"
               >
                 <ArrowDownToLine className="h-4 w-4" />
-                Download Bondly
-              </button>
+                Install Mini Match
+              </a>
             </div>
           </div>
 
@@ -109,7 +118,7 @@ export function DownloadSection({
               ))}
             </ol>
             <p className="mt-6 border-t border-[#E5DCEB] dark:border-[#2C2842] pt-5 text-xs leading-relaxed text-[#6C6480] dark:text-[#9893AE]">
-              Always download Bondly directly from this official website to keep your phone safe.
+              Only download Mini Match from this official website. Android always requires your explicit confirmation before installing an APK file.
             </p>
           </div>
         </div>
@@ -150,7 +159,7 @@ export function InstallGuideModal({ open, started, onClose }: InstallGuideModalP
               id="install-modal-title"
               className="font-display text-lg font-bold text-[#171324] dark:text-white"
             >
-              {started ? 'Your download has started' : 'Download coming soon'}
+              {started ? 'Mini-Match.apk download started' : 'APK upload pending'}
             </h3>
           </div>
           <button
@@ -165,8 +174,8 @@ export function InstallGuideModal({ open, started, onClose }: InstallGuideModalP
 
         <p className="mt-3 text-sm leading-relaxed text-[#4A435C] dark:text-[#D4D1E0]">
           {started
-            ? 'Follow these simple steps on your Android phone once the download completes:'
-            : 'The latest official Bondly Android download is currently being prepared. Please check back shortly—your download will begin right here without leaving this page.'}
+            ? 'Follow these steps on your Android phone once Mini-Match.apk finishes downloading. Android requires your confirmation to install apps outside Google Play:'
+            : 'The signed Mini Match APK file is not yet available at this link. Once uploaded, clicking Install Mini Match will download Mini-Match.apk directly to your device.'}
         </p>
 
         <ol className="mt-5 space-y-3 border-t border-[#E5DCEB] dark:border-[#252138] pt-5">

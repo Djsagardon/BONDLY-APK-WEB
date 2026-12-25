@@ -1,22 +1,21 @@
 export const SITE_CONFIG = {
-  brandName: 'Bondly',
+  brandName: 'Mini Match',
   customDomain: 'https://bondly.runs-at.dev',
   hostname: 'bondly.runs-at.dev',
-  // Official release download destination (used purely for the download link action, never displayed as raw text)
-  latestReleasePageUrl: 'https://github.com/Djsagardon/Deting-/releases/latest',
-  latestReleaseApiUrl: 'https://api.github.com/repos/Djsagardon/Deting-/releases/latest',
+  // Direct self-hosted APK served from public/downloads/mini-match.apk -> dist/downloads/mini-match.apk
+  apkDownloadPath: '/downloads/mini-match.apk',
+  apkDownloadFilename: 'Mini-Match.apk',
+  // Version metadata (verified versionName from Android build config; leave optional fields blank until updated)
   appVersion: '1.1.0',
+  releaseInfo: 'Official Mini Match Android build',
+  apkFileSize: '',
+  lastUpdated: '',
   minAndroidVersion: 'Android 7.0+',
   // Leave blank until a privacy-safe public aggregate JSON endpoint (e.g. '/stats.json') is published.
-  // Never reference internal database URLs or project identifiers from client-side code.
   publicStatsUrl: '',
-  // Official contact details — leave blank until supplied by the Bondly team.
+  // Official contact details — leave blank until supplied by the Mini Match team.
   supportEmail: '',
   supportHours: '',
-  instagramUrl: '',
-  facebookUrl: '',
-  youtubeUrl: '',
-  playStoreUrl: '',
 } as const;
 
 export const GENERATED_IMAGES = {

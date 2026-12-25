@@ -7,38 +7,38 @@
     --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    /* Bondly Light Palette (from Color.kt) */
-    --bondly-bg: #FAF7FB;
-    --bondly-surface: #FFFFFF;
-    --bondly-elevated: #F3EDF7;
-    --bondly-border: #E5DCEB;
-    --bondly-ink: #171324;
-    --bondly-ink-secondary: #4A435C;
-    --bondly-ink-muted: #6C6480;
-    --bondly-accent: #D91B5C;
-    --bondly-accent-hover: #B8144C;
-    --bondly-secondary: #832CE5;
+    /* Mini Match Light Palette */
+    --mm-bg: #FAF7FB;
+    --mm-surface: #FFFFFF;
+    --mm-elevated: #F3EDF7;
+    --mm-border: #E5DCEB;
+    --mm-ink: #171324;
+    --mm-ink-secondary: #4A435C;
+    --mm-ink-muted: #6C6480;
+    --mm-accent: #D91B5C;
+    --mm-accent-hover: #B8144C;
+    --mm-secondary: #832CE5;
   }
 
   .dark {
-    /* Bondly Dark Palette (from Color.kt) */
-    --bondly-bg: #0C0B13;
-    --bondly-surface: #141220;
-    --bondly-elevated: #1C1A2C;
-    --bondly-border: #2C2842;
-    --bondly-ink: #FFFFFF;
-    --bondly-ink-secondary: #D4D1E0;
-    --bondly-ink-muted: #9893AE;
-    --bondly-accent: #FF2D75;
-    --bondly-accent-hover: #E02064;
-    --bondly-secondary: #832CE5;
+    /* Mini Match Dark Palette */
+    --mm-bg: #0C0B13;
+    --mm-surface: #141220;
+    --mm-elevated: #1C1A2C;
+    --mm-border: #2C2842;
+    --mm-ink: #FFFFFF;
+    --mm-ink-secondary: #D4D1E0;
+    --mm-ink-muted: #9893AE;
+    --mm-accent: #FF2D75;
+    --mm-accent-hover: #E02064;
+    --mm-secondary: #832CE5;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: var(--font-body);
-    background-color: var(--bondly-bg);
-    color: var(--bondly-ink);
+    background-color: var(--mm-bg);
+    color: var(--mm-ink);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -65,13 +65,13 @@
   }
 }
 
-.bondly-gradient-text {
+.mm-gradient-text {
   background: linear-gradient(120deg, #FF2D75 0%, #E02885 48%, #832CE5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.bondly-gradient-bg {
+.mm-gradient-bg {
   background: linear-gradient(120deg, #FF2D75 0%, #E02885 52%, #832CE5 100%);
 }

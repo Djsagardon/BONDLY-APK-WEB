@@ -33,8 +33,8 @@ export function HeroSection({ theme, onToggleTheme, onDownloadClick }: HeroSecti
             <div className="mb-7 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <img
-                  src="/bondly-logo.png"
-                  alt="Bondly app icon"
+                  src="/favicon.png"
+                  alt="Mini Match app icon"
                   className="h-12 w-12 rounded-xl border border-[#E5DCEB] dark:border-[#2C2842] object-cover shadow-sm"
                 />
                 <div className="text-xs leading-snug text-[#6C6480] dark:text-[#9893AE]">
@@ -66,24 +66,41 @@ export function HeroSection({ theme, onToggleTheme, onDownloadClick }: HeroSecti
               </button>
             </div>
 
-            <h1 className="font-display text-[clamp(2.35rem,4.5vw,3.9rem)] font-bold leading-[1.08] tracking-tight text-[#171324] dark:text-white">
+            <div className="mb-5">
+              <img
+                src="/mini-match-logo-dark.png"
+                alt="Mini Match"
+                className="hidden h-20 w-auto object-contain object-left dark:block sm:h-24"
+              />
+              <img
+                src="/mini-match-logo-light.png"
+                alt="Mini Match"
+                className="block h-20 w-auto object-contain object-left dark:hidden sm:h-24"
+              />
+            </div>
+
+            <h1 className="font-display text-[clamp(2.25rem,4.3vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-[#171324] dark:text-white">
               Meaningful connections built around{' '}
-              <span className="bondly-gradient-text">dignity and privacy.</span>
+              <span className="mm-gradient-text">dignity and privacy.</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4A435C] dark:text-[#D4D1E0] sm:text-lg">
-              Bondly is a modern Android app for meeting genuine people—with permanent Member IDs, protected messaging, live selfie checks, and voice and video calling that unlocks as trust grows.
+              Mini Match is a modern Android app for meeting genuine people—with permanent Member IDs, protected messaging, live selfie checks, and voice and video calling that unlocks as trust grows.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={onDownloadClick}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bondly-gradient-bg px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-lg shadow-[#FF2D75]/20 transition-opacity duration-150 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2D75]"
+              <a
+                href={SITE_CONFIG.apkDownloadPath}
+                download={SITE_CONFIG.apkDownloadFilename}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onDownloadClick();
+                }}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl mm-gradient-bg px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-lg shadow-[#FF2D75]/20 transition-opacity duration-150 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2D75]"
               >
                 <ArrowDownToLine className="h-4 w-4" />
-                Download Bondly
-              </button>
+                Install Mini Match
+              </a>
               <a
                 href="#about"
                 className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#E5DCEB] dark:border-[#34304E] bg-white/80 dark:bg-[#141220]/80 px-6 py-3 text-sm font-semibold text-[#171324] dark:text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#F3EDF7] dark:hover:bg-[#1C1A2C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF2D75]"

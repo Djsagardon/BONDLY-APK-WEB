@@ -30,13 +30,13 @@ const REASONS = [
 export function WhyChooseSection() {
   return (
     <section
-      id="why-bondly"
+      id="why-mini-match"
       className="border-b border-[#E5DCEB] dark:border-[#1E1B2E] bg-[#F3EDF7]/35 dark:bg-[#0F0D18] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold text-[#D91B5C] dark:text-[#FF2D75]">
-            Why Choose Bondly
+            Why Choose Mini Match
           </p>
           <h2 className="mt-2 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold tracking-tight text-[#171324] dark:text-white">
             Designed to slow down noise and protect real people.
